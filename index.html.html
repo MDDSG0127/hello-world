@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>성웅 이순신 모던 아카이브</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;800&family=Noto+Serif+KR:wght@300;500;700;900&family=Pretendard:wght@300;400;600;800&display=swap');
+        
+        body {
+            font-family: 'Pretendard', sans-serif;
+            background-color: #030712;
+            color: #f3f4f6;
+        }
+
+        .serif-font {
+            font-family: 'Noto Serif KR', serif;
+        }
+
+        .cinzel {
+            font-family: 'Cinzel', serif;
+        }
+
+        /* Glassmorphism details */
+        .glass-card {
+            background: rgba(17, 24, 39, 0.7);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .gold-glow:hover {
+            box-shadow: 0 0 25px rgba(245, 158, 11, 0.2);
+            border-color: rgba(245, 158, 11, 0.4);
+        }
+
+        /* Hide Scrollbar */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="relative min-h-screen selection:bg-amber-500 selection:text-black">
+
+    <!-- Fixed Navigation Bar -->
+    <nav class="fixed top-0 left-0 w-full z-50 glass-card border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-3">
+                <span class="w-8 h-8 rounded-lg bg-amber-500/20 border border-amber-500 flex items-center justify-center text-amber-400 font-extrabold text-sm serif-font">
+                    忠
+                </span>
+                <span class="serif-font font-black text-lg tracking-wider bg-gradient-to-r from-amber-200 to-amber-500 bg-clip-text text-transparent">
+                    이순신 아카이브
+                </span>
+            </a>
+
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
+                <a href="#biography" class="hover:text-amber-400 transition-colors">생애</a>
+                <a href="#battles" class="hover:text-amber-400 transition-colors">타임라인</a>
+                <a href="#innovations" class="hover:text-amber-400 transition-colors">전술 및 무기</a>
+                <a href="#quotes" class="hover:text-amber-400 transition-colors">명언</a>
+                <a href="#quiz" class="hover:text-amber-400 transition-colors">지식 평가</a>
+            </div>
+
+            <!-- Quick Action -->
+            <div class="flex items-center gap-3">
+                <a href="#quiz" class="px-4 py-1.5 rounded-full text-xs font-bold border border-amber-500/30 text-amber-400 hover:bg-amber-500 hover:text-black transition-all">
+                    퀴즈 도전
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center justify-center pt-16 overflow-hidden">
+        <!-- Abstract Maritime Background Overlay -->
+        <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-blue-950/20 via-slate-950 to-slate-950 -z-10"></div>
+        <div class="absolute inset-0 opacity-10 bg-[radial-gradient(circle_at_top_right,_var(--tw-gradient-stops))] from-amber-500 via-transparent to-transparent -z-10"></div>
+        
+        <!-- Decorative Traditional Waves -->
+        <div class="absolute bottom-0 left-0 w-full overflow-hidden leading-[0] transform rotate-180 opacity-20 pointer-events-none">
+            <svg viewBox="0 0 1200 120" preserveAspectRatio="none" class="relative block w-full h-[120px] fill-amber-500/10">
+                <path d="M0,0V46.29c47.79,22.2,103.59,32.17,158,28,70.36-5.37,136.33-33.31,206.8-37.5C438.64,32.43,512.34,53.67,583,72.05c69.27,18,138.3,24.88,209.4,13.08,36.15-6,69.85-17.84,104.45-29.34C989.49,25,1113-14.29,1200,42.4V0Z"></path>
+            </svg>
+        </div>
+
+        <div class="max-w-5xl mx-auto px-6 text-center py-20 flex flex-col items-center">
+            <span class="text-xs tracking-[0.4em] uppercase font-bold text-amber-500 mb-4 cinzel">THE IMMORTAL ADMIRAL</span>
+            
+            <h1 class="serif-font text-5xl md:text-7xl font-black tracking-tight leading-tight mb-6 bg-gradient-to-b from-white via-slate-100 to-slate-400 bg-clip-text text-transparent">
+                필사즉생 필생즉사<br>
+                <span class="text-3xl md:text-5xl font-medium text-amber-400">죽고자 하면 살고, 살고자 하면 죽는다</span>
+            </h1>
+
+            <p class="max-w-2xl text-slate-400 text-base md:text-lg leading-relaxed mb-10">
+                임진왜란의 참혹한 소용돌이 속에서 단 23전의 전투 동안 단 한 차례의 패배도 용납하지 않고 나라를 구한 구국의 성웅, 충무공 이순신 장군의 위대한 여정과 전술적 헤리티지를 깊이 있게 감상해보세요.
+            </p>
+
+            <div class="flex flex-wrap gap-4 justify-center">
+                <a href="#biography" class="px-8 py-4 rounded-xl font-bold bg-gradient-to-r from-amber-500 to-orange-500 text-black shadow-lg shadow-amber-500/20 hover:scale-105 active:scale-95 transition-all flex items-center gap-2">
+                    아카이브 탐색하기
+                    <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                </a>
+                <a href="#innovations" class="px-8 py-4 rounded-xl font-bold border border-white/10 hover:border-amber-500/40 hover:bg-white/5 transition-all flex items-center gap-2">
+                    비밀 병기 알아보기
+                </a>
+            </div>
+
+            <!-- Modern Statistics Dashboard -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-20 w-full max-w-4xl">
+                <div class="glass-card p-6 rounded-2xl border-white/5 text-center">
+                    <div class="text-3xl md:text-4xl font-extrabold text-amber-400 cinzel">23</div>
+                    <div class="text-xs text-slate-400 mt-2">총 치러진 해전 수</div>
+                </div>
+                <div class="glass-card p-6 rounded-2xl border-white/5 text-center">
+                    <div class="text-3xl md:text-4xl font-extrabold text-emerald-400 cinzel">23</div>
+                    <div class="text-xs text-slate-400 mt-2">기록된 위대한 승전 수</div>
+                </div>
+                <div class="glass-card p-6 rounded-2xl border-white/5 text-center">
+                    <div class="text-3xl md:text-4xl font-extrabold text-red-500 cinzel">0</div>
+                    <div class="text-xs text-slate-400 mt-2">허용한 단 한 번의 패배</div>
+                </div>
+                <div class="glass-card p-6 rounded-2xl border-white/5 text-center">
+                    <div class="text-3xl md:text-4xl font-extrabold text-sky-400 cinzel">13</div>
+                    <div class="text-xs text-slate-400 mt-2">명량 해전 기적의 판옥선 수</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Biography / Introduction Section -->
+    <section id="biography" class="py-24 max-w-7xl mx-auto px-6 border-t border-white/5">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <div class="lg:col-span-5 flex flex-col gap-6">
+                <div class="inline-flex items-center gap-2 px-3 py-1.5 bg-amber-500/10 text-amber-400 border border-amber-500/20 rounded-full w-fit text-xs font-semibold">
+                    <i data-lucide="award" class="w-3.5 h-3.5"></i>
+                    충무공 (忠武公)
+                </div>
+                <h2 class="serif-font text-4xl md:text-5xl font-bold tracking-tight">
+                    바다 위의 불패의 요새,<br>
+                    하늘이 내린 명장
+                </h2>
+                <p class="text-slate-400 leading-relaxed text-sm md:text-base">
+                    이순신은 단순한 수군 사령관이 아니었습니다. 그는 엄격한 군기, 철저한 전술 기획력, 뛰어난 함정 제조 능력, 그리고 백성을 진심으로 아끼는 애민정신을 고루 갖춘 전략적 거장이었습니다. 
+                </p>
+                <p class="text-slate-400 leading-relaxed text-sm md:text-base">
+                    어려운 환경에서도 스스로 무기를 제작하고 군량을 자급자족하며, 조선의 제해권을 철통같이 지켜내 전세를 역전시키는 불멸의 기반을 마련했습니다.
+                </p>
+                <div class="border-l-4 border-amber-500 pl-4 py-1 italic text-slate-300 text-sm">
+                    "장군께서 한 번 바다를 지키시자 왜군들은 단 한 발짝도 서해로 들어서지 못했다." <br>
+                    <span class="text-xs text-slate-500 mt-1 block">- 유성룡, 서애집 중</span>
+                </div>
+            </div>
+
+            <!-- Graphic Traditional Accent Visualizer -->
+            <div class="lg:col-span-7 grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="glass-card p-8 rounded-2xl border-white/5 transition-all duration-300 hover:-translate-y-1">
+                    <div class="w-12 h-12 bg-amber-500/10 text-amber-400 rounded-xl flex items-center justify-center mb-6">
+                        <i data-lucide="shield" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-lg font-bold mb-3 text-slate-200">철저한 애민정신</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        전란 중 굶주림과 두려움에 떠는 백성들을 군영에 수용하고, 소금 생산과 무역을 직접 허가하여 민생을 안정시킨 선구적인 행정가였습니다.
+                    </p>
+                </div>
+
+                <div class="glass-card p-8 rounded-2xl border-white/5 transition-all duration-300 hover:-translate-y-1">
+                    <div class="w-12 h-12 bg-emerald-500/10 text-emerald-400 rounded-xl flex items-center justify-center mb-6">
+                        <i data-lucide="compass" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-lg font-bold mb-3 text-slate-200">지리 및 기류의 활용</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        울돌목의 가혹한 회오리 조류와 남해 연안의 지형적 특색을 전략 정보망화하여 최소 규모로 최대 선단을 함몰시키는 기하학적 전술을 펼쳤습니다.
+                    </p>
+                </div>
+
+                <div class="glass-card p-8 rounded-2xl border-white/5 transition-all duration-300 hover:-translate-y-1">
+                    <div class="w-12 h-12 bg-rose-500/10 text-rose-400 rounded-xl flex items-center justify-center mb-6">
+                        <i data-lucide="scroll" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-lg font-bold mb-3 text-slate-200">역사적 기록 (난중일기)</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        세계 유네스코 세계기록유산에 등재된 '난중일기'를 통해 전란 속 참모들의 번뇌, 일상, 국정과 전술 수립의 투명한 자서전적 실록을 남겼습니다.
+                    </p>
+                </div>
+
+                <div class="glass-card p-8 rounded-2xl border-white/5 transition-all duration-300 hover:-translate-y-1">
+                    <div class="w-12 h-12 bg-sky-500/10 text-sky-400 rounded-xl flex items-center justify-center mb-6">
+                        <i data-lucide="anchor" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-lg font-bold mb-3 text-slate-200">불멸의 거북선</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        나대용 등 선박 건축가들과 연합하여 용머리에서 연기를 뿜고, 등판에 가시를 둘러 당대의 고속 근접 돌격 전함을 완성시켰습니다.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Chronicle Timeline -->
+    <section id="battles" class="py-24 bg-slate-950/50 border-t border-b border-white/5 relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 gap-4">
+                <div>
+                    <span class="text-xs tracking-[0.2em] font-semibold text-amber-500 uppercase">CHRONOLOGICAL ROADMAP</span>
+                    <h2 class="serif-font text-4xl font-bold mt-2">일대기 및 주요 전승 연대기</h2>
+                </div>
+                <div class="flex gap-2">
+                    <button onclick="navigateTimeline(-1)" class="p-2 bg-slate-900 border border-white/5 rounded-lg text-slate-400 hover:text-amber-400 hover:border-amber-500/40 transition">
+                        <i data-lucide="chevron-left" class="w-5 h-5"></i>
+                    </button>
+                    <button onclick="navigateTimeline(1)" class="p-2 bg-slate-900 border border-white/5 rounded-lg text-slate-400 hover:text-amber-400 hover:border-amber-500/40 transition">
+                        <i data-lucide="chevron-right" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Horizontal Scrollable Timeline Track -->
+            <div id="timelineTrack" class="flex gap-6 overflow-x-auto pb-6 scroll-smooth no-scrollbar snap-x snap-mandatory">
+                
+                <!-- Timeline Card 1 -->
+                <div class="min-w-[280px] md:min-w-[340px] snap-start glass-card p-6 rounded-2xl flex flex-col justify-between border-white/5 group hover:border-amber-500/20 transition-all duration-300">
+                    <div>
+                        <div class="text-amber-500 font-black text-sm cinzel mb-1">1545</div>
+                        <h4 class="serif-font text-xl font-bold mb-4 text-slate-200">충무공의 탄생</h4>
+                        <p class="text-slate-400 text-xs leading-relaxed">
+                            한양 건천동(현재 인현동 부근)에서 영의정을 지낸 명문가의 가문 아래 평범하나 기품 있는 아이로 자라며 문무를 겸비한 성품을 익혔습니다.
+                        </p>
+                    </div>
+                    <span class="text-[10px] text-slate-500 mt-6 block uppercase tracking-wider">Chapter 01</span>
+                </div>
+
+                <!-- Timeline Card 2 -->
+                <div class="min-w-[280px] md:min-w-[340px] snap-start glass-card p-6 rounded-2xl flex flex-col justify-between border-white/5 group hover:border-amber-500/20 transition-all duration-300">
+                    <div>
+                        <div class="text-amber-500 font-black text-sm cinzel mb-1">1576</div>
+                        <h4 class="serif-font text-xl font-bold mb-4 text-slate-200">무과 급제 및 북방 근무</h4>
+                        <p class="text-slate-400 text-xs leading-relaxed">
+                            다소 늦은 나이인 32세에 식년시 무과에 급제하여 첫 부임을 시작했고, 함경도 동구비보 권관 등으로 야인들의 습격을 막으며 국방의 기초를 닦았습니다.
+                        </p>
+                    </div>
+                    <span class="text-[10px] text-slate-500 mt-6 block uppercase tracking-wider">Chapter 02</span>
+                </div>
+
+                <!-- Timeline Card 3 -->
+                <div class="min-w-[280px] md:min-w-[340px] snap-start glass-card p-6 rounded-2xl flex flex-col justify-between border-white/5 group hover:border-amber-500/20 transition-all duration-300">
+                    <div>
+                        <div class="text-amber-500 font-black text-sm cinzel mb-1">1591</div>
+                        <h4 class="serif-font text-xl font-bold mb-4 text-slate-200">전라좌도 수군절도사</h4>
+                        <p class="text-slate-400 text-xs leading-relaxed">
+                            임진왜란 발생 직전, 선조의 파격적인 천거로 전라좌수사에 등극하였습니다. 장군은 전란의 발발을 직감하고 함선 설계와 무기 증강에 올인하기 시작합니다.
+                        </p>
+                    </div>
+                    <span class="text-[10px] text-slate-500 mt-6 block uppercase tracking-wider">Chapter 03</span>
+                </div>
+
+                <!-- Timeline Card 4 -->
+                <div class="min-w-[280px] md:min-w-[340px] snap-start glass-card p-6 rounded-2xl flex flex-col justify-between border-white/5 group hover:border-amber-500/20 transition-all duration-300">
+                    <div>
+                        <div class="text-amber-500 font-black text-sm cinzel mb-1">1592</div>
+                        <h4 class="serif-font text-xl font-bold mb-4 text-slate-200">한산도 대첩 (학익진)</h4>
+                        <p class="text-slate-400 text-xs leading-relaxed">
+                            조선 수군의 운명이 달렸던 날, 견내량 앞바다의 왜장 와키자카를 한산도 앞바다로 유인하여 학의 날개 형상인 '학익진'을 전격 구사해 70여 척을 격침했습니다.
+                        </p>
+                    </div>
+                    <span class="text-[10px] text-slate-500 mt-6 block uppercase tracking-wider">Chapter 04</span>
+                </div>
+
+                <!-- Timeline Card 5 -->
+                <div class="min-w-[280px] md:min-w-[340px] snap-start glass-card p-6 rounded-2xl flex flex-col justify-between border-white/5 group hover:border-amber-500/20 transition-all duration-300">
+                    <div>
+                        <div class="text-amber-500 font-black text-sm cinzel mb-1">1597</div>
+                        <h4 class="serif-font text-xl font-bold mb-4 text-slate-200">명량 대첩 (기적의 13척)</h4>
+                        <p class="text-slate-400 text-xs leading-relaxed">
+                            원균의 대패 후 단 13척밖에 안 남은 수군을 재정비, 전남 울돌목 해협에서 133척의 왜 함대에 마주하여 세계사상 전무후무한 기적의 승리를 완성했습니다.
+                        </p>
+                    </div>
+                    <span class="text-[10px] text-slate-500 mt-6 block uppercase tracking-wider">Chapter 05</span>
+                </div>
+
+                <!-- Timeline Card 6 -->
+                <div class="min-w-[280px] md:min-w-[340px] snap-start glass-card p-6 rounded-2xl flex flex-col justify-between border-white/5 group hover:border-amber-500/20 transition-all duration-300">
+                    <div>
+                        <div class="text-amber-500 font-black text-sm cinzel mb-1">1598</div>
+                        <h4 class="serif-font text-xl font-bold mb-4 text-slate-200">노량 해전 및 순국</h4>
+                        <p class="text-slate-400 text-xs leading-relaxed">
+                            임진왜란의 기나긴 전쟁을 끝내는 최후의 밤, 도망치는 왜군을 섬멸하다 장렬히 날아온 도화선 탄환에 장군의 심장이 관통되어 찬란히 순국하셨습니다.
+                        </p>
+                    </div>
+                    <span class="text-[10px] text-slate-500 mt-6 block uppercase tracking-wider">Chapter 06</span>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Tactical Innovations Section -->
+    <section id="innovations" class="py-24 max-w-7xl mx-auto px-6">
+        <div class="text-center mb-16">
+            <span class="text-xs tracking-[0.2em] font-semibold text-amber-500 uppercase">WAR STRATEGY & WEAPONS</span>
+            <h2 class="serif-font text-4xl font-bold mt-2">조선 수군의 최첨단 과학 전술과 무기</h2>
+            <p class="text-slate-400 max-w-xl mx-auto mt-3 text-sm">임진왜란 당시 압도적인 기동성과 화력의 열세를 물리치고 압승을 보장했던 핵심 비전 병기들의 디테일입니다.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            
+            <!-- Innovation Item 1: 거북선 -->
+            <div class="glass-card rounded-2xl overflow-hidden border-white/5 group hover:border-amber-500/30 transition-all flex flex-col justify-between">
+                <div class="p-6">
+                    <!-- SVG Traditional Blueprint Illustration -->
+                    <div class="w-full h-48 bg-slate-950 rounded-xl border border-slate-900 flex items-center justify-center relative mb-6 overflow-hidden">
+                        <div class="absolute inset-0 bg-[radial-gradient(#1e293b_1px,transparent_1px)] [background-size:16px_16px] opacity-30"></div>
+                        <!-- Turtle Ship Graphic Schematic -->
+                        <svg class="w-40 h-28 text-amber-500/80" viewBox="0 0 100 70" fill="none">
+                            <path d="M15 45 C15 35, 85 35, 85 45 L80 55 L20 55 Z" stroke="currentColor" stroke-width="1.5"/>
+                            <path d="M15 45 C15 30, 85 30, 85 45" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2 2"/>
+                            <!-- Spikes -->
+                            <path d="M22 35 L20 28 M32 32 L31 25 M42 31 L42 24 M52 31 L53 24 M62 32 L63 25 M72 35 L74 28" stroke="currentColor" stroke-width="1.2"/>
+                            <!-- Dragon Head -->
+                            <path d="M13 42 L5 32 L8 28 L15 35 Z" fill="currentColor" opacity="0.3" stroke="currentColor" stroke-width="1"/>
+                            <circle cx="8" cy="30" r="1" fill="currentColor"/>
+                            <!-- Traditional oars -->
+                            <path d="M25 55 L15 65 M35 55 L25 65 M45 55 L35 65 M55 55 L45 65 M65 55 L55 65 M75 55 L65 65" stroke="currentColor" stroke-width="1.5"/>
+                        </svg>
+                        <span class="absolute top-3 left-3 text-[10px] font-mono text-slate-500 tracking-wider">GRID BLUEPRINT #01</span>
+                    </div>
+
+                    <h3 class="serif-font text-2xl font-bold mb-3 text-slate-200">귀선 (거북선)</h3>
+                    <p class="text-slate-400 text-xs leading-relaxed mb-4">
+                        판옥선의 상판에 철판을 씌우고 날카로운 철침을 심어 적의 도선 백병전(칼로 적선에 달라붙어 싸우는 전법)을 원천 차단한 세계 최초의 돌격용 장갑 전함입니다. 용두에서는 유황 연기를 뿜어 아군의 이동을 가렸습니다.
+                    </p>
+                </div>
+                <div class="px-6 py-4 bg-white/[0.02] border-t border-white/5 flex justify-between items-center text-xs">
+                    <span class="text-amber-400 font-semibold">특수 기능: 철침 상갑판 & 용두 연기</span>
+                    <i data-lucide="info" class="w-4 h-4 text-slate-500"></i>
+                </div>
+            </div>
+
+            <!-- Innovation Item 2: 판옥선 -->
+            <div class="glass-card rounded-2xl overflow-hidden border-white/5 group hover:border-amber-500/30 transition-all flex flex-col justify-between">
+                <div class="p-6">
+                    <div class="w-full h-48 bg-slate-950 rounded-xl border border-slate-900 flex items-center justify-center relative mb-6 overflow-hidden">
+                        <div class="absolute inset-0 bg-[radial-gradient(#1e293b_1px,transparent_1px)] [background-size:16px_16px] opacity-30"></div>
+                        <!-- Panokseon Blueprint SVG -->
+                        <svg class="w-40 h-28 text-emerald-500/80" viewBox="0 0 100 70" fill="none">
+                            <path d="M10 40 L90 40 L82 55 L18 55 Z" stroke="currentColor" stroke-width="1.5"/>
+                            <rect x="25" y="25" width="50" height="15" stroke="currentColor" stroke-width="1.5"/>
+                            <line x1="50" y1="25" x2="50" y2="10" stroke="currentColor" stroke-width="1.5"/>
+                            <!-- Flag -->
+                            <path d="M50 10 L65 14 L50 18" fill="currentColor" opacity="0.3" stroke="currentColor" stroke-width="1"/>
+                            <!-- Cannon holes -->
+                            <circle cx="35" cy="47" r="1.5" fill="currentColor"/>
+                            <circle cx="50" cy="47" r="1.5" fill="currentColor"/>
+                            <circle cx="65" cy="47" r="1.5" fill="currentColor"/>
+                        </svg>
+                        <span class="absolute top-3 left-3 text-[10px] font-mono text-slate-500 tracking-wider">GRID BLUEPRINT #02</span>
+                    </div>
+
+                    <h3 class="serif-font text-2xl font-bold mb-3 text-slate-200">판옥선 (조선 수군 주력함)</h3>
+                    <p class="text-slate-400 text-xs leading-relaxed mb-4">
+                        갑판을 이층 구조로 설계하여 격군(노 젓는 군인)은 아래에서 안전하게 보호받고, 포수와 사수는 이층 누각에서 탁 트인 시야를 확보하여 일제 포격을 가하도록 특화된 다목적 해상 전투함입니다.
+                    </p>
+                </div>
+                <div class="px-6 py-4 bg-white/[0.02] border-t border-white/5 flex justify-between items-center text-xs">
+                    <span class="text-emerald-400 font-semibold">특수 기능: 2층 구조 사격 플랫폼</span>
+                    <i data-lucide="info" class="w-4 h-4 text-slate-500"></i>
+                </div>
+            </div>
+
+            <!-- Innovation Item 3: 학익진 -->
+            <div class="glass-card rounded-2xl overflow-hidden border-white/5 group hover:border-amber-500/30 transition-all flex flex-col justify-between">
+                <div class="p-6">
+                    <div class="w-full h-48 bg-slate-950 rounded-xl border border-slate-900 flex items-center justify-center relative mb-6 overflow-hidden">
+                        <div class="absolute inset-0 bg-[radial-gradient(#1e293b_1px,transparent_1px)] [background-size:16px_16px] opacity-30"></div>
+                        <!-- Crane Wing SVG -->
+                        <svg class="w-40 h-28 text-rose-500/80" viewBox="0 0 100 70" fill="none">
+                            <!-- Japanese ships targets -->
+                            <g fill="currentColor" opacity="0.2">
+                                <circle cx="50" cy="35" r="3"/>
+                                <circle cx="50" cy="25" r="3"/>
+                                <circle cx="50" cy="45" r="3"/>
+                            </g>
+                            <!-- Joseon dynamic curve formation (Crane Wing) -->
+                            <path d="M25 15 C35 35, 35 45, 25 55" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            <path d="M75 15 C65 35, 65 45, 75 55" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            <!-- Fire paths arrows -->
+                            <path d="M30 25 L45 28 M33 35 L44 35 M30 45 L45 42 M70 25 L55 28 M67 35 L56 35 M70 45 L55 42" stroke="currentColor" stroke-width="1" stroke-dasharray="2 2"/>
+                        </svg>
+                        <span class="absolute top-3 left-3 text-[10px] font-mono text-slate-500 tracking-wider">TACTICAL FORMATION #03</span>
+                    </div>
+
+                    <h3 class="serif-font text-2xl font-bold mb-3 text-slate-200">학익진 (鶴翼陣)</h3>
+                    <p class="text-slate-400 text-xs leading-relaxed mb-4">
+                        원래 성을 포위하거나 육지에서 수비할 때 쓰는 전법을 바다 위에서 구현한 획기적 기동 진형입니다. 바다 위에서 일제히 좌우로 날개를 펼쳐 적 선단을 완전히 포위하여 사방에서 교차 십자포화를 퍼부었습니다.
+                    </p>
+                </div>
+                <div class="px-6 py-4 bg-white/[0.02] border-t border-white/5 flex justify-between items-center text-xs">
+                    <span class="text-rose-400 font-semibold">특수 기능: 바다 위의 완전 포위 포격</span>
+                    <i data-lucide="info" class="w-4 h-4 text-slate-500"></i>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Historical Quotes Section -->
+    <section id="quotes" class="py-24 bg-gradient-to-b from-slate-950 to-slate-900 border-t border-b border-white/5 overflow-hidden">
+        <div class="max-w-5xl mx-auto px-6 text-center relative">
+            <div class="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-12 text-slate-900 font-black text-9xl cinzel -z-10 select-none">
+                QUOTE
+            </div>
+
+            <div class="mb-8 inline-flex items-center gap-1.5 text-xs font-semibold text-amber-500 tracking-widest uppercase">
+                <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+                이순신 장군의 어록
+            </div>
+
+            <!-- Dynamic Quote Box -->
+            <div class="min-h-[180px] flex items-center justify-center">
+                <p id="quoteText" class="serif-font text-xl md:text-3xl font-extrabold tracking-wide leading-relaxed text-slate-100 max-w-4xl transition-all duration-300 transform opacity-100 scale-100">
+                    "가벼이 움직이지 말라. 차분하고 침착하기를 산과 같이 하라."
+                </p>
+            </div>
+            
+            <p id="quoteContext" class="text-xs text-slate-500 mt-4 tracking-wider uppercase font-mono">
+                [1592년 5월 7일 옥포해전 중 임전 태세 명령]
+            </p>
+
+            <!-- Navigation dots for quote slider -->
+            <div class="flex justify-center gap-2 mt-10">
+                <button onclick="setQuote(0)" class="quote-dot w-2 h-2 rounded-full bg-amber-500 transition-all"></button>
+                <button onclick="setQuote(1)" class="quote-dot w-2 h-2 rounded-full bg-slate-700 transition-all"></button>
+                <button onclick="setQuote(2)" class="quote-dot w-2 h-2 rounded-full bg-slate-700 transition-all"></button>
+                <button onclick="setQuote(3)" class="quote-dot w-2 h-2 rounded-full bg-slate-700 transition-all"></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Knowledge Quiz Section -->
+    <section id="quiz" class="py-24 max-w-4xl mx-auto px-6">
+        <div class="text-center mb-12">
+            <span class="text-xs tracking-[0.2em] font-semibold text-amber-500 uppercase">HISTORICAL TRIVIA CHALLENGE</span>
+            <h2 class="serif-font text-3xl md:text-4xl font-bold mt-2">이순신 장군 역사 지식 평가</h2>
+            <p class="text-slate-400 text-xs md:text-sm mt-3">다양한 역사적 사실들을 바탕으로 한 퀴즈를 풀며 장군의 전술을 깊이 이해해 보세요.</p>
+        </div>
+
+        <div class="glass-card p-6 md:p-8 rounded-2xl border-white/5 shadow-2xl relative overflow-hidden">
+            <!-- Decorative Subtle Light Spot -->
+            <div class="absolute -top-24 -right-24 w-48 h-48 bg-amber-500/5 blur-3xl rounded-full"></div>
+
+            <!-- Quiz Stage Progress Bar -->
+            <div class="w-full bg-slate-900 h-1.5 rounded-full mb-8 overflow-hidden">
+                <div id="quizProgress" class="bg-gradient-to-r from-amber-500 to-orange-500 h-full w-1/5 transition-all duration-300"></div>
+            </div>
+
+            <!-- Quiz Container -->
+            <div id="quizContent">
+                <!-- Question Number & Score Info -->
+                <div class="flex justify-between items-center text-xs text-slate-400 mb-4 font-mono">
+                    <span id="quizIndex">QUESTION 1 OF 5</span>
+                    <span id="quizScore">점수: 0</span>
+                </div>
+
+                <!-- Actual Question Text -->
+                <h3 id="quizQuestion" class="serif-font text-lg md:text-2xl font-bold mb-8 text-slate-100 leading-normal">
+                    이순신 장군이 학의 날개 모양으로 진형을 전개하여 왜군 70여 척을 대파하고 남해 제해권을 장악한 결정적 대승 전투의 명칭은 무엇일까요?
+                </h3>
+
+                <!-- Multiple Choice Options -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="quizAnswers">
+                    <button class="answer-btn text-left p-4 rounded-xl border border-white/5 bg-slate-900/40 hover:border-amber-500/30 hover:bg-slate-900 transition-all font-medium text-sm text-slate-300 flex justify-between items-center">
+                        <span>1. 명량 대첩</span>
+                        <i data-lucide="circle" class="w-4 h-4 text-slate-600"></i>
+                    </button>
+                    <button class="answer-btn text-left p-4 rounded-xl border border-white/5 bg-slate-900/40 hover:border-amber-500/30 hover:bg-slate-900 transition-all font-medium text-sm text-slate-300 flex justify-between items-center">
+                        <span>2. 한산도 대첩</span>
+                        <i data-lucide="circle" class="w-4 h-4 text-slate-600"></i>
+                    </button>
+                    <button class="answer-btn text-left p-4 rounded-xl border border-white/5 bg-slate-900/40 hover:border-amber-500/30 hover:bg-slate-900 transition-all font-medium text-sm text-slate-300 flex justify-between items-center">
+                        <span>3. 사천 해전</span>
+                        <i data-lucide="circle" class="w-4 h-4 text-slate-600"></i>
+                    </button>
+                    <button class="answer-btn text-left p-4 rounded-xl border border-white/5 bg-slate-900/40 hover:border-amber-500/30 hover:bg-slate-900 transition-all font-medium text-sm text-slate-300 flex justify-between items-center">
+                        <span>4. 노량 대첩</span>
+                        <i data-lucide="circle" class="w-4 h-4 text-slate-600"></i>
+                    </button>
+                </div>
+
+                <!-- Explanation Box (Initially hidden) -->
+                <div id="quizExplanation" class="hidden mt-6 p-4 bg-emerald-500/10 border border-emerald-500/20 rounded-xl text-xs text-slate-300 leading-relaxed flex items-start gap-2.5">
+                    <i data-lucide="check-circle-2" class="text-emerald-400 w-5 h-5 flex-shrink-0 mt-0.5"></i>
+                    <div>
+                        <span class="font-bold text-emerald-400 block mb-1">정답입니다!</span>
+                        <p id="explanationText">한산도 대첩은 1592년 7월에 이루어졌으며, 세계 해전사에서 극찬하는 학익진 기동 사격술이 탑재된 교과서적 대승리였습니다.</p>
+                    </div>
+                </div>
+
+                <!-- Control Button -->
+                <div class="mt-8 flex justify-end">
+                    <button id="btnNextQuiz" disabled class="px-6 py-2.5 rounded-lg bg-amber-500 text-black font-extrabold text-sm hover:scale-105 disabled:opacity-50 disabled:pointer-events-none transition flex items-center gap-2">
+                        <span>다음 문제</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Quiz End / Result Panel (Initially hidden) -->
+            <div id="quizResult" class="hidden text-center py-8">
+                <div class="w-16 h-16 bg-amber-500/20 text-amber-400 rounded-full flex items-center justify-center mx-auto mb-6 border border-amber-500/30">
+                    <i data-lucide="trophy" class="w-8 h-8"></i>
+                </div>
+                <h3 class="serif-font text-3xl font-black mb-2 text-slate-100">조선 연합함대 분석관 수료</h3>
+                <p class="text-slate-400 text-sm max-w-md mx-auto mb-8">성웅 이순신 장군의 역사 및 군사 전술 지식 평가를 모두 마쳤습니다. 당신의 장군 지식 점수는 다음과 같습니다.</p>
+                
+                <div class="text-5xl font-black text-amber-400 mb-8 font-mono" id="finalScoreDisplay">80 / 100</div>
+                
+                <button onclick="resetQuiz()" class="px-8 py-3 rounded-xl bg-slate-800 border border-white/5 font-bold text-slate-300 hover:bg-slate-700 transition">
+                    처음부터 다시 시도
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Page Footer -->
+    <footer class="w-full border-t border-white/5 bg-slate-950 py-12">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="flex items-center gap-3">
+                <span class="w-8 h-8 rounded-lg bg-amber-500/20 border border-amber-500 flex items-center justify-center text-amber-400 font-extrabold text-sm serif-font">
+                    忠
+                </span>
+                <div>
+                    <h4 class="serif-font font-black text-slate-300 tracking-wider">이순신 장군 해전사 아카이브</h4>
+                    <p class="text-[10px] text-slate-500 font-mono tracking-widest uppercase">Loyalty, Sacrifice, Innovation & Victory</p>
+                </div>
+            </div>
+            <div class="flex gap-6 text-xs text-slate-500">
+                <span>© 2026 Admiral Yi Archive.</span>
+                <a href="#biography" class="hover:text-slate-400 transition-colors">생애 아카이브</a>
+                <a href="#innovations" class="hover:text-slate-400 transition-colors">전통 과학 무기</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Lucide Icons Render
+        lucide.createIcons();
+
+        // Timeline scroll control
+        const timelineTrack = document.getElementById('timelineTrack');
+        function navigateTimeline(direction) {
+            const scrollAmount = 350; // card width roughly
+            timelineTrack.scrollBy({
+                left: direction * scrollAmount,
+                behavior: 'smooth'
+            });
+        }
+
+        // Quotes data representation
+        const quotesData = [
+            {
+                text: "“가벼이 움직이지 말라. 차분하고 침착하기를 산과 같이 하라.”",
+                context: "[1592년 5월 7일 옥포해전 중 임전 태세 명령]"
+            },
+            {
+                text: "“이제 신에게는 아직도 열두 척의 전선이 남아 있사옵니다.”",
+                context: "[1597년 명량해전 이전, 수군 폐지 교서에 올린 장계 중]"
+            },
+            {
+                text: "“죽고자 하면 반드시 살고, 살고자 하면 반드시 죽을 것이다.”",
+                context: "[1597년 9월 15일 명량해전 하루 전, 전 장수들에게 가르친 명언]"
+            },
+            {
+                text: "“싸움이 급하니라. 내가 죽었다는 말을 절대로 왜군에게 알리지 말라.”",
+                context: "[1598년 11월 19일 노량해전 중 마지막으로 남긴 유언]"
+            }
+        ];
+
+        let currentQuoteIndex = 0;
+        const quoteText = document.getElementById('quoteText');
+        const quoteContext = document.getElementById('quoteContext');
+        const dots = document.querySelectorAll('.quote-dot');
+
+        function setQuote(index) {
+            currentQuoteIndex = index;
+            
+            // Add fade animation effects
+            quoteText.classList.add('opacity-0', 'scale-95');
+            quoteContext.classList.add('opacity-0');
+
+            setTimeout(() => {
+                quoteText.textContent = quotesData[index].text;
+                quoteContext.textContent = quotesData[index].context;
+
+                quoteText.classList.remove('opacity-0', 'scale-95');
+                quoteContext.classList.remove('opacity-0');
+
+                // Adjust active dots styling
+                dots.forEach((dot, idx) => {
+                    if (idx === index) {
+                        dot.classList.add('bg-amber-500');
+                        dot.classList.remove('bg-slate-700');
+                    } else {
+                        dot.classList.remove('bg-amber-500');
+                        dot.classList.add('bg-slate-700');
+                    }
+                });
+            }, 200);
+        }
+
+        // Auto slide change intervals for quotes
+        setInterval(() => {
+            let nextIndex = (currentQuoteIndex + 1) % quotesData.length;
+            setQuote(nextIndex);
+        }, 8000);
+
+        // Trivia Quiz dynamic data structure
+        const quizData = [
+            {
+                question: "이순신 장군이 역사상 처음으로 거북선(귀선)을 실전에 출격시켜 왜 수군 13척을 전부 격침했던 전투는 무엇일까요?",
+                answers: ["사천 해전", "옥포 해전", "당포 해전", "부산포 해전"],
+                correct: 0,
+                explanation: "사천 해전(1592.05.29)은 거북선이 처음으로 전장에 나선 전투로, 조총 탄환을 완벽히 무력화하며 돌격선으로서 가치를 확실히 증명했습니다."
+            },
+            {
+                question: "조선 수군의 최대 규모 작전으로, 장군의 가장 든든한 장수였던 '녹도만호 정운'이 장렬히 순국했던 전투의 명칭은 무엇일까요?",
+                answers: ["한산도 대첩", "부산포 해전", "노량 대첩", "사천 해전"],
+                correct: 1,
+                explanation: "부산포 해전은 적의 본거지인 부산포 일대의 왜선 100여 척을 부순 최대 해전으로, 이순신 장군의 두터운 신임을 받던 정운 장군이 순국한 곳입니다."
+            },
+            {
+                question: "명량 해전에서 조선 수군은 단 몇 척의 판옥선으로 133척의 일본 주력 선단에 기적의 항전을 치렀습니까?",
+                answers: ["12척", "13척", "20척", "3척"],
+                correct: 1,
+                explanation: "수군 폐지 조서 이후 '신에게는 12척이 있다'고 상계를 올렸으나, 전투 직전에 추가로 1척을 더 정비하여 실제 명량대첩 전장에는 13척의 판옥선이 나섰습니다."
+            },
+            {
+                question: "충무공 이순신 장군이 전투 중에 쓴, 유네스코 세계기록유산에 등재된 전쟁 실록 일기의 명칭은 무엇일까요?",
+                answers: ["임진기록", "난중일기", "징비록", "수군전술서"],
+                correct: 1,
+                explanation: "난중일기는 1592년부터 1598년까지 임진왜란 당시 참담한 실태와 인간적 고뇌, 세세한 전술 상황을 기록한 세계사적 보물입니다. (징비록은 유성룡의 기록)"
+            },
+            {
+                question: "장군께서 최후의 탄환을 맞고 남긴 유언 '나의 죽음을 적에게 알리지 말라'는 어느 해전에서 나온 역사적 실화입니까?",
+                answers: ["노량 대첩", "명량 대첩", "한산도 대첩", "칠천량 해전"],
+                correct: 0,
+                explanation: "7년 동안의 임진왜란 전쟁을 마무리 짓는 최후의 야간 추격포위전이었던 노량 해전(1598) 도중, 장군은 유탄에 심장을 관통당하며 불멸의 유언을 남기셨습니다."
+            }
+        ];
+
+        let currentQuizIndex = 0;
+        let score = 0;
+        let hasAnswered = false;
+
+        const quizProgress = document.getElementById('quizProgress');
+        const quizIndex = document.getElementById('quizIndex');
+        const quizScore = document.getElementById('quizScore');
+        const quizQuestion = document.getElementById('quizQuestion');
+        const quizAnswers = document.getElementById('quizAnswers');
+        const quizExplanation = document.getElementById('quizExplanation');
+        const explanationText = document.getElementById('explanationText');
+        const btnNextQuiz = document.getElementById('btnNextQuiz');
+        const quizContent = document.getElementById('quizContent');
+        const quizResult = document.getElementById('quizResult');
+        const finalScoreDisplay = document.getElementById('finalScoreDisplay');
+
+        function loadQuiz(index) {
+            hasAnswered = false;
+            btnNextQuiz.disabled = true;
+            quizExplanation.classList.add('hidden');
+
+            const current = quizData[index];
+            
+            // Progress Update
+            const percent = ((index + 1) / quizData.length) * 100;
+            quizProgress.style.width = `${percent}%`;
+            quizIndex.textContent = `QUESTION ${index + 1} OF ${quizData.length}`;
+            quizScore.textContent = `현재 점수: ${score}`;
+            
+            // Text values
+            quizQuestion.textContent = current.question;
+            
+            // Build Button Answers
+            quizAnswers.innerHTML = '';
+            current.answers.forEach((ans, i) => {
+                const btn = document.createElement('button');
+                btn.className = "answer-btn text-left p-4 rounded-xl border border-white/5 bg-slate-900/40 hover:border-amber-500/30 hover:bg-slate-900 transition-all font-medium text-sm text-slate-300 flex justify-between items-center";
+                btn.onclick = () => selectAnswer(i, btn);
+                btn.innerHTML = `
+                    <span>${i + 1}. ${ans}</span>
+                    <i data-lucide="circle" class="w-4 h-4 text-slate-600"></i>
+                `;
+                quizAnswers.appendChild(btn);
+            });
+            
+            lucide.createIcons();
+        }
+
+        function selectAnswer(selectedIndex, selectedBtn) {
+            if (hasAnswered) return;
+            hasAnswered = true;
+
+            const current = quizData[currentQuizIndex];
+            const isCorrect = selectedIndex === current.correct;
+
+            // Highlight all buttons depending on correctness
+            const buttons = quizAnswers.querySelectorAll('.answer-btn');
+            buttons.forEach((btn, i) => {
+                btn.disabled = true;
+                const icon = btn.querySelector('i');
+                if (i === current.correct) {
+                    btn.classList.remove('border-white/5', 'bg-slate-900/40');
+                    btn.classList.add('border-emerald-500/50', 'bg-emerald-500/10', 'text-emerald-400');
+                    icon.setAttribute('data-lucide', 'check-circle-2');
+                    icon.classList.remove('text-slate-600');
+                    icon.classList.add('text-emerald-400');
+                } else if (i === selectedIndex && !isCorrect) {
+                    btn.classList.remove('border-white/5', 'bg-slate-900/40');
+                    btn.classList.add('border-rose-500/50', 'bg-rose-500/10', 'text-rose-400');
+                    icon.setAttribute('data-lucide', 'x-circle');
+                    icon.classList.remove('text-slate-600');
+                    icon.classList.add('text-rose-400');
+                }
+            });
+
+            // Handle Score and Explanations
+            if (isCorrect) {
+                score += 20; // 5 questions total = 100 points
+                quizScore.textContent = `현재 점수: ${score}`;
+                quizExplanation.classList.remove('hidden', 'bg-rose-500/10', 'border-rose-500/20');
+                quizExplanation.classList.add('bg-emerald-500/10', 'border-emerald-500/20');
+                quizExplanation.querySelector('.font-bold').textContent = "정답입니다!";
+                quizExplanation.querySelector('.font-bold').className = "font-bold text-emerald-400 block mb-1";
+                quizExplanation.querySelector('i').setAttribute('data-lucide', 'check-circle-2');
+                quizExplanation.querySelector('i').className = "text-emerald-400 w-5 h-5 flex-shrink-0 mt-0.5";
+            } else {
+                quizExplanation.classList.remove('hidden', 'bg-emerald-500/10', 'border-emerald-500/20');
+                quizExplanation.classList.add('bg-rose-500/10', 'border-rose-500/20');
+                quizExplanation.querySelector('.font-bold').textContent = "오답입니다.";
+                quizExplanation.querySelector('.font-bold').className = "font-bold text-rose-400 block mb-1";
+                quizExplanation.querySelector('i').setAttribute('data-lucide', 'x-circle');
+                quizExplanation.querySelector('i').className = "text-rose-400 w-5 h-5 flex-shrink-0 mt-0.5";
+            }
+            
+            explanationText.textContent = current.explanation;
+            btnNextQuiz.disabled = false;
+            
+            lucide.createIcons();
+        }
+
+        btnNextQuiz.addEventListener('click', () => {
+            currentQuizIndex++;
+            if (currentQuizIndex < quizData.length) {
+                loadQuiz(currentQuizIndex);
+            } else {
+                // Show Result Screen
+                quizContent.classList.add('hidden');
+                quizResult.classList.remove('hidden');
+                finalScoreDisplay.textContent = `${score} / 100`;
+            }
+        });
+
+        function resetQuiz() {
+            currentQuizIndex = 0;
+            score = 0;
+            quizContent.classList.remove('hidden');
+            quizResult.classList.add('hidden');
+            loadQuiz(0);
+        }
+
+        // Initialize quiz on start
+        loadQuiz(0);
+    </script>
+</body>
+</html>
